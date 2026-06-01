@@ -4,22 +4,40 @@
   margin: auto;
 }
 
-.app__toggle {
+/* 右下に縦積み。stretch で両ボタンの幅を広い方（イラスト登録）に揃える */
+.app__actions {
   position: fixed;
   right: 40px;
   bottom: 40px;
   z-index: 10;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.app__toggle {
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  border: none;
+  /* 透明ボーダーで、アウトラインボタンと高さを揃える */
+  border: 2px solid transparent;
   border-radius: 999px;
   padding: 12px 20px;
-  background: #ffb454;
-  color: #4a2c00;
+  background: var(--equals-bg);
+  color: var(--equals-fg);
   font-weight: 700;
   font-size: 16px;
   box-shadow: 0 4px 10px rgba(180, 130, 40, 0.4);
+}
+
+/* テーマボタンはアウトライン化して登録ボタンと差をつける */
+.app__toggle--theme {
+  background: transparent;
+  color: var(--equals-bg);
+  border-color: var(--equals-bg);
+  box-shadow: none;
 }
 
 .app__toggle:active {
@@ -42,10 +60,19 @@
     padding-bottom: 80px;
   }
 
-  .app__toggle {
+  .app__actions {
     right: 20px;
     bottom: 20px;
+  }
+
+  .app__toggle {
     font-size: 12px;
+  }
+
+  .theme-popover {
+    right: 20px;
+    bottom: 126px;
+    max-width: calc(100vw - 40px);
   }
 }
 
@@ -53,7 +80,7 @@
 .calculator {
   max-width: 420px;
   margin: 0 auto;
-  background: #ffffff;
+  background: var(--card-bg);
   border-radius: 24px;
   padding: 20px;
   box-shadow: 0 12px 30px rgba(80, 60, 20, 0.15);
@@ -61,13 +88,14 @@
 
 .calculator__loading {
   text-align: center;
-  color: #999;
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
 /* ===== 表示部 ===== */
 .calculator-display {
-  background: #faf7f0;
+  background: var(--display-bg);
+  color: var(--display-fg);
   border-radius: 16px;
   padding: 16px;
   min-height: 110px;
@@ -111,7 +139,7 @@
 .illust-char--text {
   font-weight: 700;
   line-height: 1;
-  color: #3a3a45;
+  color: var(--display-fg);
 }
 
 .illust-char--small {
@@ -164,28 +192,75 @@
   font-weight: 700;
 }
 
-/* ベージュ系で統一。強い色は使わず、明度差だけで強弱をつける */
+/* 配色はテーマ変数から。明度差で強弱をつける構成は共通 */
 .keypad__key--digit {
-  background: #f3efe6;
-  color: #5b4a2e;
+  background: var(--digit-bg);
+  color: var(--key-fg);
 }
 
 .keypad__key--operator {
-  background: #ead9b8;
-  color: #5b4a2e;
+  background: var(--operator-bg);
+  color: var(--key-fg);
 }
 
 .keypad__key--function {
-  background: #e8e1d2;
-  color: #5b4a2e;
+  background: var(--equals-bg);
+  color: var(--equals-fg);
   aspect-ratio: auto;
   height: 64px;
 }
 
 .keypad__key--equals {
-  background: #dac49a;
-  color: #5b4a2e;
+  background: var(--equals-bg);
+  color: var(--equals-fg);
   aspect-ratio: auto;
+}
+
+/* ===== テーマ選択ポップオーバー ===== */
+/* 暗幕は出さず、テーマボタンの上に開く。電卓は隠れず即プレビューできる */
+.theme-popover {
+  position: fixed;
+  right: 40px;
+  bottom: 160px;
+  z-index: 20;
+  width: 300px;
+  max-width: calc(100vw - 80px);
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.theme-picker__title {
+  font-size: 1.1rem;
+  margin: 0 0 12px;
+}
+
+.theme-picker__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.theme-picker__swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--card-border);
+  box-shadow: 0 2px 4px rgba(80, 60, 20, 0.2);
+  transition: transform 0.05s ease;
+}
+
+.theme-picker__swatch:active {
+  transform: scale(0.92);
+}
+
+.theme-picker__swatch.is-selected {
+  border-color: var(--display-fg);
+  outline: 2px solid var(--display-fg);
+  outline-offset: 2px;
 }
 
 /* ===== 登録パネル ===== */
@@ -193,7 +268,7 @@
 .register-panel {
   max-width: 880px;
   margin: 0 auto;
-  background: #ffffff;
+  background: var(--card-bg);
   border-radius: 24px;
   padding: 20px;
   box-shadow: 0 12px 30px rgba(80, 60, 20, 0.15);
@@ -206,7 +281,7 @@
 
 .register-panel__hint {
   font-size: 0.85rem;
-  color: #888;
+  color: var(--text-muted);
   margin: 0 0 16px;
 }
 
@@ -217,7 +292,7 @@
 }
 
 .register-item {
-  border: 1px solid #eee2cf;
+  border: 1px solid var(--card-border);
   border-radius: 14px;
   padding: 10px;
   display: flex;
@@ -232,7 +307,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #faf7f0;
+  background: var(--display-bg);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -246,12 +321,12 @@
 .register-item__placeholder {
   font-size: 1.6rem;
   font-weight: 700;
-  color: #c9bfa8;
+  color: var(--text-muted);
 }
 
 .register-item__label {
   font-size: 0.8rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .register-item__actions {
@@ -264,12 +339,12 @@
   border-radius: 8px;
   padding: 4px 10px;
   font-size: 0.8rem;
-  background: #ffb454;
-  color: #4a2c00;
+  background: var(--equals-bg);
+  color: var(--equals-fg);
   font-weight: 700;
 }
 
 .register-item__remove {
-  background: #e7e0d3 !important;
-  color: #6a6a6a !important;
+  background: var(--operator-bg) !important;
+  color: var(--key-fg) !important;
 }

@@ -1,8 +1,84 @@
 :root {
   font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
   line-height: 1.5;
-  color: #2b2b35;
-  background-color: #f4f1ea;
+
+  /* テーマの基準色。各 [data-theme] はこの 1 色だけを差し替え、
+     残りは color-mix で濃淡を生成する（白・黒だけは個別に上書き）。 */
+  --base: #9c7b45;
+
+  /* --base から派生する配色 */
+  --app-bg: color-mix(in srgb, var(--base) 9%, #ffffff);
+  --card-bg: #ffffff;
+  --display-bg: color-mix(in srgb, var(--base) 18%, #ffffff);
+  --display-fg: color-mix(in srgb, var(--base) 80%, #000000);
+  --digit-bg: color-mix(in srgb, var(--base) 26%, #ffffff);
+  --operator-bg: color-mix(in srgb, var(--base) 52%, #ffffff);
+  --key-fg: color-mix(in srgb, var(--base) 78%, #000000);
+  --equals-bg: color-mix(in srgb, var(--base) 92%, #000000);
+  --equals-fg: color-mix(in srgb, var(--base) 8%, #ffffff);
+  --text: color-mix(in srgb, var(--base) 82%, #000000);
+  --text-muted: color-mix(in srgb, var(--base) 45%, #888888);
+  --card-border: color-mix(in srgb, var(--base) 22%, #ffffff);
+
+  color: var(--text);
+  background-color: var(--app-bg);
+}
+
+[data-theme='wine'] { --base: #7a2f3a; }
+[data-theme='red'] { --base: #d24b45; }
+[data-theme='vermilion'] { --base: #e0542f; }
+[data-theme='coral'] { --base: #e8826a; }
+[data-theme='peach'] { --base: #f0a07a; }
+[data-theme='orange'] { --base: #e07a35; }
+[data-theme='amber'] { --base: #e8a317; }
+[data-theme='ochre'] { --base: #c89a3a; }
+[data-theme='yellow'] { --base: #d8a72f; }
+[data-theme='khaki'] { --base: #b8a35a; }
+[data-theme='lime'] { --base: #9bbf45; }
+[data-theme='olive'] { --base: #8a8a3a; }
+[data-theme='green'] { --base: #5fa15a; }
+[data-theme='forest'] { --base: #2e7d3a; }
+[data-theme='emerald'] { --base: #2bb673; }
+[data-theme='mint'] { --base: #5fc2a0; }
+[data-theme='teal'] { --base: #2f9b86; }
+[data-theme='cyan'] { --base: #3fa6c0; }
+[data-theme='sky'] { --base: #6aa8e0; }
+[data-theme='blue'] { --base: #4a72c8; }
+[data-theme='royal'] { --base: #2f5fd0; }
+[data-theme='indigo'] { --base: #3b4da0; }
+[data-theme='navy'] { --base: #2f3f78; }
+[data-theme='slate'] { --base: #5a6a82; }
+[data-theme='purple'] { --base: #8a5bc0; }
+[data-theme='grape'] { --base: #6a2f8a; }
+[data-theme='lavender'] { --base: #a78bd0; }
+[data-theme='magenta'] { --base: #c63a8f; }
+[data-theme='pink'] { --base: #d56a9a; }
+[data-theme='sakura'] { --base: #f0a8c0; }
+[data-theme='rose'] { --base: #c84a6a; }
+[data-theme='brown'] { --base: #9c7b45; }
+[data-theme='beige'] { --base: #cbb88f; }
+[data-theme='gray'] { --base: #8a8a92; }
+
+/* 白テーマ：グレーを基準色にしつつ、コントラスト用に明暗を個別調整 */
+[data-theme='white'] {
+  --base: #9a9a9a;
+  --app-bg: #f3f3f3;
+  --display-bg: #eaeaea;
+  --digit-bg: #f0f0f0;
+  --operator-bg: #d6d6d6;
+  --equals-bg: #4a4a4a;
+}
+
+/* 黒テーマ：背景・カードは明るいまま、ボタンと表示部だけ暗いトーンにする */
+[data-theme='black'] {
+  --base: #2f2f37;
+  --display-bg: #2e2e36;
+  --display-fg: #f0ede6;
+  --digit-bg: #4a4a54;
+  --operator-bg: #38383f;
+  --key-fg: #f0ede6;
+  --equals-bg: #1f1f25;
+  --equals-fg: #f0ede6;
 }
 
 * {
@@ -11,6 +87,7 @@
 
 body {
   margin: 0;
+  color: var(--text);
 }
 
 #root {
