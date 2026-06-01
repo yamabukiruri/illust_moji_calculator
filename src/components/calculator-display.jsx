@@ -20,7 +20,13 @@ export function CalculatorDisplay({ state, imageUrls }) {
       </div>
       <div className={`calculator-display__main ${error ? 'is-error' : ''}`}>
         {[...displayValue].map((glyph, index) => (
-          <IllustChar key={index} glyph={glyph} imageUrls={imageUrls} size="large" />
+          // 小数点は他の文字より小さく表示する
+          <IllustChar
+            key={index}
+            glyph={glyph}
+            imageUrls={imageUrls}
+            size={glyph === '.' ? 'small' : 'large'}
+          />
         ))}
       </div>
     </div>
