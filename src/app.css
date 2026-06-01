@@ -210,10 +210,11 @@
   height: 64px;
 }
 
+/* 横2マス・縦1マス。aspect-ratio で高さを固定し、画像で縦に伸びないようにする */
 .keypad__key--equals {
   background: var(--equals-bg);
   color: var(--equals-fg);
-  aspect-ratio: auto;
+  aspect-ratio: 2 / 1;
 }
 
 /* ===== テーマ選択ポップオーバー ===== */
