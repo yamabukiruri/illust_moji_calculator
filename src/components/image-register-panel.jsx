@@ -54,7 +54,7 @@ export function ImageRegisterPanel({ imageUrls, onRegister, onRemove }) {
     <section className="register-panel">
       <h2 className="register-panel__title">イラスト文字を登録</h2>
       <p className="register-panel__hint">
-        各文字に好きな画像を割り当てられます。画像はこのブラウザ内だけに保存されます。
+        各文字に好きな画像を割り当てられます。
       </p>
       <div className="register-panel__grid">
         {ALL_CHARACTERS.map((character) => (

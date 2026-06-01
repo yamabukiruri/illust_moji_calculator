@@ -1,39 +1,58 @@
 .app {
   width: 100%;
-  max-width: 420px;
   padding: 24px 16px 48px;
-}
-
-.app__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.app__title {
-  font-size: 1.3rem;
-  margin: 0;
+  margin: auto;
 }
 
 .app__toggle {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border: none;
   border-radius: 999px;
-  padding: 8px 16px;
+  padding: 12px 20px;
   background: #ffb454;
   color: #4a2c00;
   font-weight: 700;
-  box-shadow: 0 2px 0 #d98a2b;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(180, 130, 40, 0.4);
 }
 
 .app__toggle:active {
   transform: translateY(1px);
-  box-shadow: 0 1px 0 #d98a2b;
+  box-shadow: 0 2px 6px rgba(180, 130, 40, 0.4);
+}
+
+.app__toggle-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* スマホサイズでは画面端に寄せる */
+@media (max-width: 480px) {
+  .app {
+    width: 100%;
+    max-width: 420px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 80px;
+  }
+
+  .app__toggle {
+    right: 20px;
+    bottom: 20px;
+    font-size: 12px;
+  }
 }
 
 /* ===== 電卓本体 ===== */
 .calculator {
+  max-width: 420px;
+  margin: 0 auto;
   background: #ffffff;
   border-radius: 24px;
   padding: 20px;
@@ -92,6 +111,7 @@
 .illust-char--text {
   font-weight: 700;
   line-height: 1;
+  color: #3a3a45;
 }
 
 .illust-char--small {
@@ -125,6 +145,7 @@
   justify-content: center;
   padding: 6px;
   overflow: hidden;
+  box-shadow: 0 2px 4px rgba(150, 120, 80, 0.2);
   transition: transform 0.05s ease;
 }
 
@@ -143,30 +164,35 @@
   font-weight: 700;
 }
 
+/* ベージュ系で統一。強い色は使わず、明度差だけで強弱をつける */
 .keypad__key--digit {
-  background: #f0ece2;
-  color: #3a3a45;
+  background: #f3efe6;
+  color: #5b4a2e;
 }
 
 .keypad__key--operator {
-  background: #ffd9a8;
-  color: #7a4a00;
+  background: #ead9b8;
+  color: #5b4a2e;
 }
 
 .keypad__key--function {
-  background: #f7c6c6;
-  color: #7a2222;
+  background: #e8e1d2;
+  color: #5b4a2e;
   aspect-ratio: auto;
   height: 64px;
 }
 
 .keypad__key--equals {
-  background: #8cd17d;
-  color: #1f5413;
+  background: #dac49a;
+  color: #5b4a2e;
+  aspect-ratio: auto;
 }
 
 /* ===== 登録パネル ===== */
+/* 電卓と違い、広い画面では横幅を広げて列数を増やす */
 .register-panel {
+  max-width: 880px;
+  margin: 0 auto;
   background: #ffffff;
   border-radius: 24px;
   padding: 20px;

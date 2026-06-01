@@ -22,9 +22,9 @@ const KEYPAD_LAYOUT = [
   { charId: '2', type: 'digit', variant: 'digit' },
   { charId: '3', type: 'digit', variant: 'digit' },
   { charId: 'add', type: 'operator', variant: 'operator' },
-  { charId: '0', type: 'digit', variant: 'digit', span: 2 },
+  { charId: '0', type: 'digit', variant: 'digit' },
   { charId: 'decimal', type: 'decimal', variant: 'digit' },
-  { charId: 'equals', type: 'equals', variant: 'equals' },
+  { charId: 'equals', type: 'equals', variant: 'equals', span: 2 },
 ]
 
 function KeyButton({ keyConfig, imageUrls, onPress }) {
