@@ -26,8 +26,11 @@ export const OPERATOR_CHARACTERS = [
   { id: 'clear', glyph: 'AC', label: 'クリア', display: false },
 ]
 
+// エラー表示（0除算など）。キーには無いが結果表示には画像で出せる
+export const ERROR_CHARACTER = { id: 'error', glyph: 'E', label: 'エラー', display: true }
+
 // 全文字（画像登録パネルで列挙する用）
-export const ALL_CHARACTERS = [...DIGIT_CHARACTERS, ...OPERATOR_CHARACTERS]
+export const ALL_CHARACTERS = [...DIGIT_CHARACTERS, ...OPERATOR_CHARACTERS, ERROR_CHARACTER]
 
 // 表示エリアに現れる1文字（'0'〜'9', '+', '−', '×', '÷', '.'）から
 // 対応する文字定義 id を引くためのマップ。

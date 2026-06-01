@@ -107,7 +107,7 @@ export function chooseOperator(state, operatorId) {
   const result = compute(state.previousValue, inputValue, state.operator)
   const formatted = formatResult(result)
   if (formatted === null) {
-    return { ...createInitialState(), displayValue: 'エラー', error: true }
+    return { ...createInitialState(), displayValue: 'E', error: true }
   }
 
   return {
@@ -128,7 +128,7 @@ export function performEquals(state) {
   const result = compute(state.previousValue, inputValue, state.operator)
   const formatted = formatResult(result)
   if (formatted === null) {
-    return { ...createInitialState(), displayValue: 'エラー', error: true }
+    return { ...createInitialState(), displayValue: 'E', error: true }
   }
 
   return {
