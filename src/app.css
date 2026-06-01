@@ -1,0 +1,249 @@
+.app {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 16px 48px;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.app__title {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.app__toggle {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: #ffb454;
+  color: #4a2c00;
+  font-weight: 700;
+  box-shadow: 0 2px 0 #d98a2b;
+}
+
+.app__toggle:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #d98a2b;
+}
+
+/* ===== 電卓本体 ===== */
+.calculator {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(80, 60, 20, 0.15);
+}
+
+.calculator__loading {
+  text-align: center;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+/* ===== 表示部 ===== */
+.calculator-display {
+  background: #faf7f0;
+  border-radius: 16px;
+  padding: 16px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.calculator-display__sub {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 24px;
+  opacity: 0.6;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.calculator-display__main {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.calculator-display__main.is-error {
+  color: #d23b3b;
+}
+
+/* ===== イラスト文字 ===== */
+.illust-char {
+  display: inline-block;
+  object-fit: contain;
+  vertical-align: bottom;
+}
+
+.illust-char--text {
+  font-weight: 700;
+  line-height: 1;
+}
+
+.illust-char--small {
+  height: 22px;
+  font-size: 18px;
+}
+
+.illust-char--medium {
+  height: 32px;
+  font-size: 26px;
+}
+
+.illust-char--large {
+  height: 48px;
+  font-size: 40px;
+}
+
+/* ===== キーパッド ===== */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.keypad__key {
+  border: none;
+  border-radius: 16px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  overflow: hidden;
+  transition: transform 0.05s ease;
+}
+
+.keypad__key:active {
+  transform: scale(0.94);
+}
+
+.keypad__key-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.keypad__key-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.keypad__key--digit {
+  background: #f0ece2;
+  color: #3a3a45;
+}
+
+.keypad__key--operator {
+  background: #ffd9a8;
+  color: #7a4a00;
+}
+
+.keypad__key--function {
+  background: #f7c6c6;
+  color: #7a2222;
+  aspect-ratio: auto;
+  height: 64px;
+}
+
+.keypad__key--equals {
+  background: #8cd17d;
+  color: #1f5413;
+}
+
+/* ===== 登録パネル ===== */
+.register-panel {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(80, 60, 20, 0.15);
+}
+
+.register-panel__title {
+  font-size: 1.1rem;
+  margin: 0 0 4px;
+}
+
+.register-panel__hint {
+  font-size: 0.85rem;
+  color: #888;
+  margin: 0 0 16px;
+}
+
+.register-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 12px;
+}
+
+.register-item {
+  border: 1px solid #eee2cf;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.register-item__preview {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf7f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.register-item__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.register-item__placeholder {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #c9bfa8;
+}
+
+.register-item__label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.register-item__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.register-item__actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  background: #ffb454;
+  color: #4a2c00;
+  font-weight: 700;
+}
+
+.register-item__remove {
+  background: #e7e0d3 !important;
+  color: #6a6a6a !important;
+}
