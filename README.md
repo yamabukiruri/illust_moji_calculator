@@ -39,3 +39,7 @@ npm i -g vercel
 vercel        # プレビューデプロイ
 vercel --prod # 本番デプロイ
 ```
+
+## 制作時期
+
+2026年6月
